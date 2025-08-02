@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Shopping cart sustem
+        const cart = {
+            items: [],
+            addItem(item) {
+                this.items.push(item);
+            },
+            removeItem(item) {
+                this.items = this.items.filter(i => i !== item);
+            },
+            getTotal() {
+                return this.items.reduce((total, item) => total + item.price, 0);
+            }
+        };
+
+        //Reverse an array without using .reverse()
+        function reverseArray(arr) {
+            const reversed = [];
+            for (let i = arr.length - 1; i >= 0; i--) {
+                reversed.push(arr[i]);
+            }
+            return reversed;
+        }
+
+        //FizzBuzz with Array
+        function fizzBuzzArray(n) {
+            return Array.from({ length: n }, (_, i) => {
+                const num = i + 1;
+                if (num % 3 === 0 && num % 5 === 0) return 'FizzBuzz';
+                if (num % 3 === 0) return 'Fizz';
+                if (num % 5 === 0) return 'Buzz';
+                return num;
+            });
+        }
+    </script>
+    
+</body>
+</html>
